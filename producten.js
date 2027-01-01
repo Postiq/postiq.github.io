@@ -49,6 +49,9 @@ const instellingen = {
     extra:  { los: { A4: 1.00, A3: 2.00, A2: 2.00 }, lijst: { A4: 1.00, A3: 2.00, A2: 4.00 } },
   },
 
+  // Levertijd na betaling. Staat op de productpagina en in het mandje.
+  levertijd: "4 tot 8 werkdagen",
+
   // Dit staat op de productpagina onder de knop.
   tekstLos: "Je ontvangt de poster zonder lijst.",
   tekstLijst: "Ingelijst in een zwarte lijst, met ophangsysteem.",

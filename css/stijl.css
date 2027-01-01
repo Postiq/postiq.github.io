@@ -214,6 +214,14 @@ select{appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xml
 .lade .totaal .knop{margin:14px 0 0}
 
 /* ---------- 8 Over ons en contact ---------- */
+.tekstpagina{padding-block:clamp(48px,7vw,124px)}
+.tekstpagina h1{font-size:clamp(46px,5.6vw,92px)}
+.tekstpagina h2{font-size:clamp(24px,2.2vw,32px);margin-top:44px}
+.tekstpagina p,.tekstpagina ul{max-width:62ch;margin-top:14px}
+.tekstpagina .eerste{font-size:20px;margin-top:28px}
+.tekstpagina ul{padding-left:1.1em}
+.tekstpagina li{margin-top:8px}
+.tekstpagina mark{background:var(--beige);color:inherit;padding:2px 6px}
 .pagina{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100svh - 76px)}
 .pagina-tekst{padding:clamp(48px,7vw,124px) var(--marge)}
 .pagina-tekst p{max-width:50ch;margin-top:22px}

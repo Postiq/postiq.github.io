@@ -103,7 +103,7 @@
     alle("[data-aantal]").forEach((e) => { e.textContent = n; });
     alle("[data-mandje]").forEach((e) => {
       const lade = e.dataset.mandje === "lade";
-      const som = `<dl class="post"><dt>Posters</dt><dd>${euro(subtotaal())}</dd></dl><dl class="post"><dt>Verzendkosten</dt><dd>${euro(verzending())}</dd></dl><dl class="som"><dt>Totaal</dt><dd>${euro(totaal())}</dd></dl>`;
+      const som = `<dl class="post"><dt>Posters</dt><dd>${euro(subtotaal())}</dd></dl><dl class="post"><dt>Verzendkosten</dt><dd>${euro(verzending())}</dd></dl>${opties.levertijd ? `<dl class="post"><dt>Levertijd na betaling</dt><dd>${veilig(opties.levertijd)}</dd></dl>` : ""}<dl class="som"><dt>Totaal</dt><dd>${euro(totaal())}</dd></dl>`;
       if (!mandje.length) {
         e.className = lade ? "" : "leeg";
         e.innerHTML = lade ? `<p class="lade-kop">Je winkelmandje is leeg.</p>`
@@ -276,7 +276,7 @@
         kies("[data-prijs]").textContent = euro(bedrag(p, uit, maat));
         kies("[data-verzend]").textContent = `+ ${euro(verzend("eerste", uit, maat))} verzendkosten`;
         kies("[data-advies]").textContent = ADVIES[maat];
-        kies("[data-levering]").textContent = uit === "lijst" ? opties.tekstLijst : opties.tekstLos;
+        kies("[data-levering]").textContent = `${uit === "lijst" ? opties.tekstLijst : opties.tekstLos}${opties.levertijd ? ` Levertijd: ${opties.levertijd} na betaling.` : ""}`;
         product.classList.toggle("ingelijst", uit === "lijst");
         kies('[data-weergave="kamer"]').innerHTML = kamer(p, maat, true, "", uit);
         podium.innerHTML = weergave === "poster" ? beeld(p, `Poster ${p.naam}`, false)
