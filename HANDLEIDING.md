@@ -16,6 +16,7 @@ Een product ziet er zo uit:
 {
   id: "nazomer",
   naam: "Nazomer",
+  lijn: "Warm mid-century",
   stijl: "Botanisch",
   afbeelding: "afbeeldingen/posters/nazomer.webp",
   beschrijving: "Een donkere tak voor ronde vormen.",
@@ -67,9 +68,10 @@ Verwijder in `producten.js` het hele blok, van `{` tot en met `},`.
 
 ## 5. Homepage en volgorde
 
+- `lijn` is de collectie van de poster. De namen en uitleg van je lijnen staan in `producten.js` bij `lijnen`. Schrijf de naam op beide plekken precies hetzelfde. De teksten over de lijnen op de homepage staan in `index.html`.
 - `populair: true` zet een poster bij "Populair", `nieuw: true` bij "Nieuw". De eerste vier worden getoond.
 - De volgorde in `producten.js` is de volgorde in de winkel.
-- De sfeerfoto's staan in `afbeeldingen/interieur`. Daarop hangen de tijdelijke ontwerpen. Je vervangt ze door een eigen foto met **dezelfde bestandsnaam** te uploaden. Vervang ook de versie met `-klein` in de naam. Laat de bestanden die met `kamer-` beginnen staan: daar worden je posters automatisch in geplaatst.
+- De sfeerfoto's staan in `afbeeldingen/interieur`. Je vervangt ze door een eigen foto met **dezelfde bestandsnaam** te uploaden. Vervang ook de versie met `-klein` in de naam. Laat de bestanden die met `kamer-` beginnen staan: daar worden je posters automatisch in geplaatst.
 
 ## 6. Het contactformulier aansluiten
 

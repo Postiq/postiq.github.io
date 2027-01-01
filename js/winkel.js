@@ -29,6 +29,8 @@
   const vanaf = (p) => Math.min(...uitvoeringen(p).flatMap((u) => maten(p, u).map((m) => bedrag(p, u, m))));
   const verzend = (soort, uit, maat) => Number(opties.verzendkosten?.[soort]?.[uit]?.[maat]) || 0;
   const link = (p) => `poster.html?id=${encodeURIComponent(p.id)}`;
+  const reeksen = typeof lijnen !== "undefined" && Array.isArray(lijnen) ? lijnen : [];
+  const slug = (t) => String(t ?? "").toLowerCase().replace(/\s+/g, "-");
   const params = new URLSearchParams(location.search);
 
   /* ---------- Bouwstenen ---------- */
@@ -199,26 +201,36 @@
   const winkel = kies("[data-winkel]");
   if (winkel) {
     let stijl = STIJLEN.find((s) => s.toLowerCase() === params.get("stijl")) || "";
+    let lijn = reeksen.find((l) => slug(l.naam) === params.get("lijn"))?.naam || "";
     const filters = kies(".filters"), sorteer = kies("#sorteer"), titel = kies("h1");
     filters.innerHTML = ["", ...STIJLEN].map((s) => `<button type="button" data-filter="${s}">${s || "Alles"}</button>`).join("");
     const teken = () => {
-      let set = lijst.filter((p) => !stijl || p.stijl === stijl);
+      let set = lijst.filter((p) => (!stijl || p.stijl === stijl) && (!lijn || p.lijn === lijn));
       if (sorteer.value === "nieuw") set.sort((a, b) => !!b.nieuw - !!a.nieuw);
       if (sorteer.value === "naam") set.sort((a, b) => a.naam.localeCompare(b.naam, "nl"));
       if (sorteer.value === "prijs") set.sort((a, b) => vanaf(a) - vanaf(b));
-      const kaarten = set.map(kaart);
-      if (!stijl && set.length > 6) kaarten.splice(4, 0, `<li class="sfeer"><img src="afbeeldingen/interieur/hero-klein.webp" alt="Drie ingelijste posters boven een lichte bank" loading="lazy"></li>`);
-      winkel.innerHTML = kaarten.join("");
-      titel.textContent = stijl || "Alle posters";
+      const rooster = (groep, l) => {
+        const kaarten = groep.map(kaart);
+        if (l?.sfeer && groep.length > 6) kaarten.splice(4, 0, `<li class="sfeer"><img src="${veilig(l.sfeer)}" alt="${veilig(l.sfeerTekst)}" loading="lazy"></li>`);
+        return `<ul class="raster groot">${kaarten.join("")}</ul>`;
+      };
+      const perLijn = reeksen.map((l) => [l, set.filter((p) => p.lijn === l.naam)]).filter(([, groep]) => groep.length);
+      const rest = set.filter((p) => !reeksen.some((l) => l.naam === p.lijn));
+      winkel.innerHTML = sorteer.value || !perLijn.length
+        ? `<h2 class="onzichtbaar">Posters</h2>${rooster(set)}`
+        : perLijn.map(([l, groep]) => `<div class="collectie"><h2${lijn ? ' class="onzichtbaar"' : ""}>${veilig(l.naam)}</h2><p>${veilig(l.tekst)}</p></div>${rooster(groep, l)}`).join("")
+          + (rest.length ? `<div class="collectie"><h2>Meer posters</h2></div>${rooster(rest)}` : "");
+      titel.textContent = stijl || lijn || "Alle posters";
       kies("[data-status]").textContent = lijst.length ? `${set.length} ${set.length === 1 ? "poster" : "posters"}` : "";
       kies("[data-geen]").hidden = set.length > 0;
       kies("[data-geen]").textContent = lijst.length ? "In deze stijl zijn er nu geen posters." : "De posters kunnen nu niet worden geladen. Probeer het later opnieuw.";
-      alle("button", filters).forEach((b) => b.setAttribute("aria-pressed", b.dataset.filter === stijl));
+      alle("button", filters).forEach((b) => b.setAttribute("aria-pressed", b.dataset.filter === stijl && !(lijn && !stijl)));
     };
     filters.addEventListener("click", (e) => {
       const b = e.target.closest("button");
       if (!b) return;
       stijl = b.dataset.filter;
+      lijn = "";
       history.replaceState(null, "", stijl ? `?stijl=${stijl.toLowerCase()}` : location.pathname);
       teken();
     });
@@ -281,7 +293,8 @@
       });
       kies("form", product).addEventListener("submit", (e) => { e.preventDefault(); voegToe(p.id, uit, maat); openLade(); });
       werkBij();
-      const meer = [...lijst.filter((x) => x !== p && x.stijl === p.stijl), ...lijst.filter((x) => x.stijl !== p.stijl)].slice(0, 4);
+      const past = (x) => (x.lijn === p.lijn ? 2 : 0) + (x.stijl === p.stijl ? 1 : 0);
+      const meer = lijst.filter((x) => x !== p).sort((a, b) => past(b) - past(a)).slice(0, 4);
       kies("[data-meer]").innerHTML = meer.map(kaart).join("");
       kies("[data-meer-sectie]").hidden = !meer.length;
     }
