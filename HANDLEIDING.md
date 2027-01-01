@@ -7,7 +7,7 @@ Na elke wijziging staat de nieuwe versie binnen een paar minuten online op https
 ## 1. Iets wijzigen (naam, prijs, beschrijving)
 
 1. Open `producten.js` op GitHub en klik rechtsboven op het potlood.
-2. Pas de tekst tussen de aanhalingstekens aan, of het getal bij de prijs.
+2. Pas de tekst tussen de aanhalingstekens aan.
 3. Klik op **Commit changes** en bevestig.
 
 Een product ziet er zo uit:
@@ -19,7 +19,6 @@ Een product ziet er zo uit:
   stijl: "Botanisch",
   afbeelding: "afbeeldingen/posters/olijftak.webp",
   beschrijving: "Een olijftak met rijpe vruchten.",
-  prijzen: { A4: 12.95, A3: 19.95, A2: 29.95 },
   populair: true,
   nieuw: false,
 },
@@ -29,7 +28,9 @@ Let op deze drie dingen:
 
 - Prijzen met een **punt**: `12.95`, niet `12,95`.
 - Laat de aanhalingstekens en de komma's aan het eind staan. Gebruik binnen een tekst geen dubbele aanhalingstekens (`"`).
-- Bied je een formaat niet aan? Haal het weg, bijvoorbeeld `prijzen: { A4: 12.95, A3: 19.95 }`.
+- **Prijzen en verzendkosten** staan één keer bovenin `producten.js` en gelden voor alle posters. `los` is de poster zonder lijst, `lijst` is met zwarte lijst.
+- Wil je voor één poster een andere prijs? Zet dan in dat productblok een extra regel, bijvoorbeeld `prijzen: { los: { A4: 12.95, A3: 14.95, A2: 19.95 } },`.
+- Verandert Fotofabriek de prijzen of verzendtarieven? Pas dan ook jouw bedragen aan, anders verdwijnt je winst.
 
 ## 2. Je eigen poster toevoegen
 
