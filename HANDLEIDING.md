@@ -65,6 +65,8 @@ Upload de nieuwe afbeelding (zie stap 2) en zet de nieuwe bestandsnaam bij `afbe
 
 Verwijder in `producten.js` het hele blok, van `{` tot en met `},`.
 
+Wil je een poster wel laten zien, maar niet verkopen? Zet dan `teKoop: false` in het productblok. Met `teKoop: true` is hij weer te bestellen.
+
 ## 5. Homepage en volgorde
 
 - `populair: true` zet een poster bij "Populair", `nieuw: true` bij "Nieuw". De eerste vier worden getoond.
