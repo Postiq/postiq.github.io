@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact – POSTIQ</title>
+  <meta name="description" content="Stel je vraag aan POSTIQ.">
+  <meta name="theme-color" content="#fbf8f3">
+  <meta property="og:title" content="Contact – POSTIQ">
+  <meta property="og:description" content="Stel je vraag aan POSTIQ.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://postiq.github.io/afbeeldingen/interieur/delen.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="lettertypes/libre-caslon-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="lettertypes/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/stijl.css">
+</head>
+<body>
+  <a class="springlink" href="#inhoud">Naar de inhoud</a>
+  <header class="kop">
+    <button type="button" class="menu-knop" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Hoofdmenu">
+      <a href="index.html">Home</a>
+      <a href="posters.html">Alle posters</a>
+      <a href="over-ons.html">Over ons</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+    <a class="logo" href="index.html" aria-label="POSTIQ, naar home">POSTIQ</a>
+    <a class="mandje-link" href="winkelmandje.html">Mandje (<span data-aantal>0</span>)</a>
+  </header>
+
+  <main id="inhoud">
+    <section class="pagina">
+      <div class="pagina-tekst">
+        <h1>Contact</h1>
+        <p data-inleiding>Heb je een vraag over een poster of een bestelling? Stuur een bericht.</p>
+        <form class="formulier" data-contact novalidate>
+          <label>Naam<input name="naam" id="naam" autocomplete="name" required aria-describedby="fout-naam"><span class="fout" id="fout-naam"></span></label>
+          <label>E-mailadres<input name="email" id="email" type="email" autocomplete="email" required aria-describedby="fout-email"><span class="fout" id="fout-email"></span></label>
+          <label>Bericht<textarea name="bericht" id="bericht" required aria-describedby="fout-bericht"></textarea><span class="fout" id="fout-bericht"></span></label>
+          <input class="val" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="knop">Versturen</button>
+          <p class="status" role="status"></p>
+        </form>
+      </div>
+      <div class="pagina-beeld"><img src="afbeeldingen/interieur/donker.webp" srcset="afbeeldingen/interieur/donker-klein.webp 900w, afbeeldingen/interieur/donker.webp 1400w" sizes="(max-width:760px) 100vw, 50vw" width="1400" height="1750" alt="Donkere muur met twee ingelijste posters en een lichte fauteuil"></div>
+    </section>
+  </main>
+
+  <footer class="voet">
+    <div class="voet-boven">
+      <a class="logo" href="index.html" aria-label="POSTIQ, naar home">POSTIQ</a>
+      <ul>
+        <li><a href="posters.html">Alle posters</a></li>
+        <li><a href="over-ons.html">Over ons</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="winkelmandje.html">Winkelmandje</a></li>
+      </ul>
+      <ul>
+        <li><a href="posters.html?stijl=abstract">Abstract</a></li>
+        <li><a href="posters.html?stijl=botanisch">Botanisch</a></li>
+        <li><a href="posters.html?stijl=natuur">Natuur</a></li>
+        <li><a href="posters.html?stijl=modern">Modern</a></li>
+        <li><a href="posters.html?stijl=minimalistisch">Minimalistisch</a></li>
+      </ul>
+    </div>
+    <p class="voet-onder">© 2027 POSTIQ</p>
+  </footer>
+
+  <script src="producten.js"></script>
+  <script src="js/winkel.js"></script>
+</body>
+</html>

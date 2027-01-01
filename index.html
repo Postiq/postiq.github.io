@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>POSTIQ – Posters voor je interieur</title>
+  <meta name="description" content="Ontdek posters die jouw interieur compleet maken. Abstract, botanisch, natuur, modern en minimalistisch, in A4, A3 en A2.">
+  <meta name="theme-color" content="#fbf8f3">
+  <meta property="og:title" content="POSTIQ – Posters voor je interieur">
+  <meta property="og:description" content="Ontdek posters die jouw interieur compleet maken. Abstract, botanisch, natuur, modern en minimalistisch, in A4, A3 en A2.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://postiq.github.io/afbeeldingen/interieur/delen.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="lettertypes/libre-caslon-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="lettertypes/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/stijl.css">
+</head>
+<body>
+  <a class="springlink" href="#inhoud">Naar de inhoud</a>
+  <header class="kop">
+    <button type="button" class="menu-knop" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Hoofdmenu">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="posters.html">Alle posters</a>
+      <a href="over-ons.html">Over ons</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="logo" href="index.html" aria-label="POSTIQ, naar home">POSTIQ</a>
+    <a class="mandje-link" href="winkelmandje.html">Mandje (<span data-aantal>0</span>)</a>
+  </header>
+
+  <main id="inhoud">
+    <section class="held">
+      <div class="held-tekst">
+        <h1>Geef je muren karakter.</h1>
+        <p>Ontdek posters die jouw interieur compleet maken.</p>
+        <a class="knop" href="posters.html">Bekijk collectie</a>
+      </div>
+      <picture>
+        <source media="(max-width:760px)" srcset="afbeeldingen/interieur/hero-mobiel.webp" width="1200" height="1500">
+        <img src="afbeeldingen/interieur/hero.webp" srcset="afbeeldingen/interieur/hero-klein.webp 1200w, afbeeldingen/interieur/hero.webp 2400w" sizes="100vw" width="2400" height="1350" alt="Woonkamer met drie ingelijste posters boven een lichte bank, in warm zonlicht" fetchpriority="high">
+      </picture>
+    </section>
+
+    <section class="breed sectie">
+      <div class="sectiekop"><h2>Populair</h2><a class="tekstlink" href="posters.html">Alle posters</a></div>
+      <ul class="raster" data-raster="populair"></ul>
+    </section>
+
+    <section class="stijlen">
+      <div class="stijlen-lijst">
+        <h2>Kies je stijl</h2>
+        <ul>
+          <li><a href="posters.html?stijl=abstract" data-stijl="Abstract">Abstract</a></li>
+          <li><a href="posters.html?stijl=botanisch" data-stijl="Botanisch">Botanisch</a></li>
+          <li><a href="posters.html?stijl=natuur" data-stijl="Natuur">Natuur</a></li>
+          <li><a href="posters.html?stijl=modern" data-stijl="Modern">Modern</a></li>
+          <li><a href="posters.html?stijl=minimalistisch" data-stijl="Minimalistisch">Minimalistisch</a></li>
+        </ul>
+      </div>
+      <div class="stijlen-beeld" data-stijlbeeld></div>
+    </section>
+
+    <section class="breed sectie">
+      <div class="sectiekop"><h2>Nieuw</h2><a class="tekstlink" href="posters.html">Alle posters</a></div>
+      <div class="nieuw">
+        <figure><img src="afbeeldingen/interieur/donker.webp" srcset="afbeeldingen/interieur/donker-klein.webp 900w, afbeeldingen/interieur/donker.webp 1400w" sizes="(max-width:1000px) 100vw, 48vw" width="1400" height="1750" alt="Donkere muur met twee ingelijste posters en een lichte fauteuil" loading="lazy"></figure>
+        <ul class="raster" data-raster="nieuw"></ul>
+      </div>
+    </section>
+
+    <section class="plank"><img src="afbeeldingen/interieur/plank.webp" srcset="afbeeldingen/interieur/plank-klein.webp 1200w, afbeeldingen/interieur/plank.webp 2400w" sizes="100vw" width="2400" height="1200" alt="Houten plank met zeven ingelijste posters in verschillende formaten" loading="lazy"></section>
+
+    <section class="breed sectie intro">
+      <div>
+        <h2>Posters die blijven hangen</h2>
+        <p>POSTIQ is een kleine posterwinkel. Rustige ontwerpen in warme tinten, gemaakt om met elkaar te combineren.</p>
+        <a class="tekstlink" href="over-ons.html">Meer over POSTIQ</a>
+      </div>
+      <img src="afbeeldingen/interieur/tafel.webp" srcset="afbeeldingen/interieur/tafel-klein.webp 900w, afbeeldingen/interieur/tafel.webp 1800w" sizes="(max-width:760px) 100vw, 52vw" width="1800" height="1350" alt="Losse posters op een houten tafel" loading="lazy">
+    </section>
+  </main>
+
+  <footer class="voet">
+    <div class="voet-boven">
+      <a class="logo" href="index.html" aria-label="POSTIQ, naar home">POSTIQ</a>
+      <ul>
+        <li><a href="posters.html">Alle posters</a></li>
+        <li><a href="over-ons.html">Over ons</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="winkelmandje.html">Winkelmandje</a></li>
+      </ul>
+      <ul>
+        <li><a href="posters.html?stijl=abstract">Abstract</a></li>
+        <li><a href="posters.html?stijl=botanisch">Botanisch</a></li>
+        <li><a href="posters.html?stijl=natuur">Natuur</a></li>
+        <li><a href="posters.html?stijl=modern">Modern</a></li>
+        <li><a href="posters.html?stijl=minimalistisch">Minimalistisch</a></li>
+      </ul>
+    </div>
+    <p class="voet-onder">© 2027 POSTIQ</p>
+  </footer>
+
+  <script src="producten.js"></script>
+  <script src="js/winkel.js"></script>
+</body>
+</html>
