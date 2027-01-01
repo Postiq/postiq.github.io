@@ -24,10 +24,9 @@
   const euro = (n) => new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" }).format(n);
   const zoek = (id) => lijst.find((p) => p.id === id);
   const bedrag = (p, uit, maat) => Number(p.prijzen?.[uit]?.[maat] ?? opties.prijzen?.[uit]?.[maat]) || 0;
-  const maten = (p, uit = "los") => p.teKoop === false ? [] : Object.keys(MATEN).filter((m) => bedrag(p, uit, m) > 0);
+  const maten = (p, uit = "los") => Object.keys(MATEN).filter((m) => bedrag(p, uit, m) > 0);
   const uitvoeringen = (p) => Object.keys(UITVOERING).filter((u) => maten(p, u).length);
   const vanaf = (p) => Math.min(...uitvoeringen(p).flatMap((u) => maten(p, u).map((m) => bedrag(p, u, m))));
-  const teKoop = (p) => uitvoeringen(p).length > 0;
   const verzend = (soort, uit, maat) => Number(opties.verzendkosten?.[soort]?.[uit]?.[maat]) || 0;
   const link = (p) => `poster.html?id=${encodeURIComponent(p.id)}`;
   const params = new URLSearchParams(location.search);
@@ -45,7 +44,7 @@
     <div class="vlak">${beeld(p, `Poster ${p.naam}`)}${kamer(p)}</div>
     <div class="kaart-info">
       <h3><a href="${link(p)}">${veilig(p.naam)}</a></h3>
-      <span class="prijs${teKoop(p) ? "" : " zacht"}">${teKoop(p) ? `vanaf ${euro(vanaf(p))}` : "Niet te koop"}</span>
+      <span class="prijs">vanaf ${euro(vanaf(p))}</span>
       <span class="bekijk" aria-hidden="true">Bekijk poster</span>
     </div></li>`;
 
@@ -122,7 +121,7 @@
     const vak = kies("[data-erbij]");
     if (!vak) return;
     const stijlen = mandje.map((r) => zoek(r.id).stijl);
-    const over = lijst.filter((p) => teKoop(p) && !mandje.some((r) => r.id === p.id));
+    const over = lijst.filter((p) => !mandje.some((r) => r.id === p.id));
     const keuze = [...over.filter((p) => stijlen.includes(p.stijl)), ...over.filter((p) => !stijlen.includes(p.stijl))].slice(0, 4);
     vak.hidden = !mandje.length || !keuze.length;
     if (vak.hidden) return;
@@ -206,7 +205,7 @@
       let set = lijst.filter((p) => !stijl || p.stijl === stijl);
       if (sorteer.value === "nieuw") set.sort((a, b) => !!b.nieuw - !!a.nieuw);
       if (sorteer.value === "naam") set.sort((a, b) => a.naam.localeCompare(b.naam, "nl"));
-      if (sorteer.value === "prijs") set.sort((a, b) => (teKoop(b) - teKoop(a)) || (teKoop(a) ? vanaf(a) - vanaf(b) : 0));
+      if (sorteer.value === "prijs") set.sort((a, b) => vanaf(a) - vanaf(b));
       const kaarten = set.map(kaart);
       if (!stijl && set.length > 6) kaarten.splice(4, 0, `<li class="sfeer"><img src="afbeeldingen/interieur/hero-klein.webp" alt="Drie ingelijste posters boven een lichte bank" loading="lazy"></li>`);
       winkel.innerHTML = kaarten.join("");
@@ -236,8 +235,7 @@
       product.innerHTML = `<h1>Poster niet gevonden</h1><p style="margin-top:24px">Deze poster bestaat niet of is niet meer beschikbaar.</p><a class="knop" href="posters.html">Bekijk collectie</a>`;
     } else {
       const uits = uitvoeringen(p);
-      const koop = teKoop(p);
-      let uit = uits[0] || "los", maat = !koop || maten(p, uit).includes("A3") ? "A3" : maten(p, uit)[0], weergave = "poster";
+      let uit = uits[0], maat = maten(p, uit).includes("A3") ? "A3" : maten(p, uit)[0], weergave = "poster";
       document.title = `${p.naam} – POSTIQ`;
       kies('meta[name="description"]').content = p.beschrijving;
       kies("[data-kruimel]").innerHTML = `<a href="posters.html">Alle posters</a> / <a href="posters.html?stijl=${veilig(p.stijl.toLowerCase())}">${veilig(p.stijl)}</a>`;
@@ -245,30 +243,28 @@
         <div class="galerij"><div class="miniaturen"></div><div class="podium"></div></div>
         <div class="productinfo">
           <h1>${veilig(p.naam)}</h1>
-          ${koop ? `<p class="productprijs" aria-live="polite"><span data-prijs></span><span class="klein zacht" data-verzend></span></p>` : `<p class="productprijs">Niet te koop</p>`}
+          <p class="productprijs" aria-live="polite"><span data-prijs></span><span class="klein zacht" data-verzend></span></p>
           <p>${veilig(p.beschrijving)}</p>
-          ${koop ? `<form><fieldset class="maten"><legend>Uitvoering</legend>
+          <form><fieldset class="maten"><legend>Uitvoering</legend>
             <div class="maten-rij twee">${uits.map((u) => `<label><input type="radio" name="uit" value="${u}"${u === uit ? " checked" : ""}><b>${UITVOERING[u]}</b><span>vanaf ${euro(Math.min(...maten(p, u).map((x) => bedrag(p, u, x))))}</span></label>`).join("")}</div>
           </fieldset><fieldset class="maten"><legend>Formaat</legend><button type="button" class="in-kamer">Bekijk in de kamer</button>
             <div class="maten-rij" data-maten></div>
             <p class="klein zacht" data-advies></p>
           </fieldset><button class="knop">Toevoegen aan winkelmandje</button></form>
-          <p class="klein zacht" data-levering></p>` : `<p class="zacht" style="margin:22px 0 30px">${veilig(opties.tekstNietTeKoop)}</p><a class="knop" href="posters.html">Bekijk alle posters</a>`}
+          <p class="klein zacht" data-levering></p>
         </div>`;
       const podium = kies(".podium"), mini = kies(".miniaturen");
       mini.innerHTML = [["poster", "Poster"], ["kamer", "In de kamer"], ["detail", "Detail"]].map(([w, t]) => `<button type="button" data-weergave="${w}" aria-label="${t}"></button>`).join("");
       kies('[data-weergave="poster"]').innerHTML = `<div class="vlak">${beeld(p)}</div>`;
       kies('[data-weergave="detail"]').innerHTML = `<div class="vlak">${beeld(p, "", true, "detail")}</div>`;
       const werkBij = () => {
-        if (koop) {
-          const m = maten(p, uit);
-          if (!m.includes(maat)) maat = m[0];
-          kies("[data-maten]").innerHTML = m.map((x) => `<label><input type="radio" name="maat" value="${x}"${x === maat ? " checked" : ""}><b>${x}</b><span>${MATEN[x]}</span></label>`).join("");
-          kies("[data-prijs]").textContent = euro(bedrag(p, uit, maat));
-          kies("[data-verzend]").textContent = `+ ${euro(verzend("eerste", uit, maat))} verzendkosten`;
-          kies("[data-advies]").textContent = ADVIES[maat];
-          kies("[data-levering]").textContent = uit === "lijst" ? opties.tekstLijst : opties.tekstLos;
-        }
+        const m = maten(p, uit);
+        if (!m.includes(maat)) maat = m[0];
+        kies("[data-maten]").innerHTML = m.map((x) => `<label><input type="radio" name="maat" value="${x}"${x === maat ? " checked" : ""}><b>${x}</b><span>${MATEN[x]}</span></label>`).join("");
+        kies("[data-prijs]").textContent = euro(bedrag(p, uit, maat));
+        kies("[data-verzend]").textContent = `+ ${euro(verzend("eerste", uit, maat))} verzendkosten`;
+        kies("[data-advies]").textContent = ADVIES[maat];
+        kies("[data-levering]").textContent = uit === "lijst" ? opties.tekstLijst : opties.tekstLos;
         product.classList.toggle("ingelijst", uit === "lijst");
         kies('[data-weergave="kamer"]').innerHTML = kamer(p, maat, true, "", uit);
         podium.innerHTML = weergave === "poster" ? beeld(p, `Poster ${p.naam}`, false)
@@ -277,13 +273,13 @@
         alle("button", mini).forEach((b) => b.setAttribute("aria-pressed", b.dataset.weergave === weergave));
       };
       mini.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { weergave = b.dataset.weergave; werkBij(); } });
-      kies(".in-kamer")?.addEventListener("click", () => { weergave = "kamer"; werkBij(); podium.scrollIntoView({ block: "nearest", behavior: "smooth" }); });
-      kies("form", product)?.addEventListener("change", (e) => {
+      kies(".in-kamer").addEventListener("click", () => { weergave = "kamer"; werkBij(); podium.scrollIntoView({ block: "nearest", behavior: "smooth" }); });
+      kies("form", product).addEventListener("change", (e) => {
         if (e.target.name === "uit") uit = e.target.value; else maat = e.target.value;
         werkBij();
         kies(`input[name="${e.target.name}"]:checked`, product).focus({ preventScroll: true });
       });
-      kies("form", product)?.addEventListener("submit", (e) => { e.preventDefault(); voegToe(p.id, uit, maat); openLade(); });
+      kies("form", product).addEventListener("submit", (e) => { e.preventDefault(); voegToe(p.id, uit, maat); openLade(); });
       werkBij();
       const meer = [...lijst.filter((x) => x !== p && x.stijl === p.stijl), ...lijst.filter((x) => x.stijl !== p.stijl)].slice(0, 4);
       kies("[data-meer]").innerHTML = meer.map(kaart).join("");
