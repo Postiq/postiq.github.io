@@ -23,9 +23,9 @@
    ================================================================== */
 
 const instellingen = {
-  // Plak hier de link van je formulierdienst (zie HANDLEIDING.md, stap 6).
-  // Zolang dit leeg is, worden berichten nog NIET verstuurd.
-  formulierLink: "",
+  // De link van je formulierdienst (zie HANDLEIDING.md, stap 6).
+  // Is dit leeg, dan worden berichten NIET verstuurd.
+  formulierLink: "https://formspree.io/f/xpprnvra",
 
   // Dit staat onder elke poster en in het winkelmandje.
   lijstTekst: "De lijst op de foto's is ter inspiratie en wordt niet meegeleverd.",
