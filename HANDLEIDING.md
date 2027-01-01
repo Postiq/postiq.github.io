@@ -14,11 +14,11 @@ Een product ziet er zo uit:
 
 ```js
 {
-  id: "olijftak",
-  naam: "Olijftak",
+  id: "nazomer",
+  naam: "Nazomer",
   stijl: "Botanisch",
-  afbeelding: "afbeeldingen/posters/olijftak.webp",
-  beschrijving: "Een olijftak met rijpe vruchten.",
+  afbeelding: "afbeeldingen/posters/nazomer.webp",
+  beschrijving: "Een donkere tak voor ronde vormen.",
   populair: true,
   nieuw: false,
 },

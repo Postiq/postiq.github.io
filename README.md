@@ -15,4 +15,4 @@ Posterwebshop op https://postiq.github.io/, gemaakt met gewone HTML, CSS en Java
 
 ## Herkomst van beelden en lettertypes
 
-Alle posterontwerpen en interieurbeelden zijn speciaal voor deze winkel gemaakt. De interieurs zijn 3D-beelden. De fauteuil daarin is het model "Sheen Chair" uit de Khronos glTF Sample Assets (CC0, vrij te gebruiken). De lettertypes Libre Caslon Display en Hanken Grotesk vallen onder de SIL Open Font License, zie `lettertypes/LICENTIE.txt`.
+Alle posterontwerpen en interieurbeelden zijn speciaal voor deze winkel gemaakt, met hulp van AI. "Nazomer" is nagetekend naar een ontwerp dat met ChatGPT is gemaakt. De interieurs zijn 3D-beelden. De fauteuil daarin is het model "Sheen Chair" uit de Khronos glTF Sample Assets (CC0, vrij te gebruiken). De lettertypes Libre Caslon Display en Hanken Grotesk vallen onder de SIL Open Font License, zie `lettertypes/LICENTIE.txt`.

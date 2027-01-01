@@ -126,6 +126,11 @@ p{text-wrap:pretty}
 .ingelijst .podium>.poster{box-shadow:0 0 0 11px #1d1916,0 28px 48px -6px #3a281d80}
 .ingelijst .podium>.poster{background:#1d1916}
 .in-lijst .vlak>.poster,.ingelijst .miniaturen .poster:not(.kamer *){box-shadow:0 0 0 2px #1d1916}
+.collectie{display:grid;grid-template-columns:auto minmax(0,46ch);gap:14px clamp(28px,6vw,110px);align-items:center}
+main>.collectie{padding-top:var(--ruimte);justify-content:space-between}
+.collectie p{margin:0;font-size:18px}
+.winkelkop .collectie{margin-top:clamp(20px,2.4vw,34px);justify-content:start}
+.winkelkop .collectie h2{font-size:clamp(26px,2.4vw,36px)}
 .winkelkop{padding-top:clamp(44px,6vw,92px);padding-bottom:clamp(28px,3.4vw,52px)}
 .filterbalk{display:flex;justify-content:space-between;align-items:center;gap:20px 32px;flex-wrap:wrap;border-block:1px solid var(--lijn);padding-block:10px;margin-bottom:clamp(28px,3vw,48px)}
 .filters{display:flex;flex-wrap:wrap;gap:0 clamp(18px,2.2vw,34px)}
@@ -267,7 +272,7 @@ select{appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xml
   .sectiekop{flex-wrap:wrap;gap:4px 24px}
   .kaart-info{grid-template-columns:1fr;padding-top:12px}
   .kaart .prijs{order:0}
-  .intro,.over-onder,.pagina{grid-template-columns:1fr}
+  .intro,.over-onder,.pagina,.collectie{grid-template-columns:1fr}
   .pagina{min-height:0}
   .pagina-beeld{min-height:0;aspect-ratio:1}
   .filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--marge)*-1);padding-inline:var(--marge);scrollbar-width:none;max-width:100vw}
